@@ -1,0 +1,46 @@
+{
+  "_comment": "TEMPLATE — copy this to ~/.openclaw/openclaw.json and fill in your values.",
+  "_comment2": "Do NOT place real secrets in this repo. This file is committed as a template only.",
+
+  "env": {
+    "vars": {
+      "OPENAI_API_KEY": "your-api-key-here",
+      "OPENAI_BASE_URL": "https://api.openai.com/v1",
+      "OPENAI_MODEL": "gpt-4o-mini",
+      "TELEGRAM_BOT_TOKEN": "123456789:ABCDefGhiJklMnoPqrsTuvWxyz-abc"
+    }
+  },
+
+  "models": {
+    "providers": {
+      "custom": {
+        "baseUrl": "${OPENAI_BASE_URL}",
+        "apiKey": "${OPENAI_API_KEY}",
+        "api": "openai-responses",
+        "models": [
+          {
+            "id": "gpt-4o-mini",
+            "name": "GPT-4o Mini"
+          }
+        ]
+      }
+    }
+  },
+
+  "channels": {
+    "telegram": {
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "allowFrom": [
+        "YOUR_NUMERIC_TELEGRAM_USER_ID"
+      ]
+    }
+  },
+
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true
+      }
+    }
+  }
+}

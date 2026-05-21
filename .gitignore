@@ -1,0 +1,30 @@
+# Secrets — never commit these
+config/.env
+
+# Runtime directories — not version controlled
+logs/
+backups/
+sessions/
+
+# OpenClaw live config (contains secrets — lives at ~/.openclaw/, outside repo)
+# Do NOT store openclaw.json with real credentials here
+config/openclaw-live.json
+
+# Node.js
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Editor
+.vscode/
+.idea/
+*.code-workspace
+
+# Temporary files
+*.tmp
+*.bak
